@@ -59,8 +59,15 @@ public static class UcupaintMaterialCreator
                     materialName
                 );
 
+            string maskTexturePath =
+                FindMaskTexture(
+                    modelsDirectory,
+                    materialName
+                );
+
             if (diffuseTexturePath == null &&
-                normalTexturePath == null)
+                normalTexturePath == null &&
+                maskTexturePath == null)
             {
                 Debug.LogWarning(
                     $"Textures not found for '{materialName}'.\n"
@@ -72,9 +79,11 @@ public static class UcupaintMaterialCreator
 
             Texture2D diffuseTexture = LoadDiffuseTexture(ref diffuseTexturePath);
             Texture2D normalTexture = LoadAndConfigureNormalTexture(ref normalTexturePath);
+            Texture2D maskTexture = LoadAndConfigureMaskTexture(ref maskTexturePath);
 
             if (diffuseTexture == null &&
-                normalTexture == null)
+                normalTexture == null &&
+                 maskTexture == null)
             {
                 skipped++;
                 continue;
@@ -89,6 +98,7 @@ public static class UcupaintMaterialCreator
 
             AssignDiffuseTexture(materialName, diffuseTexturePath, diffuseTexture, material);
             AssignNormalTexture(materialName, normalTexturePath, normalTexture, material);
+            AssignMaskTexture(materialName, maskTexturePath, maskTexture, material);
 
             EditorUtility.SetDirty(material);
 
@@ -386,5 +396,136 @@ public static class UcupaintMaterialCreator
         Debug.Log(
             $"Configured normal map texture: {texturePath}"
         );
+    }
+
+    private static Texture2D LoadAndConfigureMaskTexture(ref string maskTexturePath)
+    {
+        Texture2D maskTexture = null;
+
+        if (maskTexturePath != null)
+        {
+            ConfigureMaskMapTexture(maskTexturePath);
+
+            maskTexture =
+                AssetDatabase.LoadAssetAtPath<Texture2D>(
+                    maskTexturePath
+                );
+
+            if (maskTexture == null)
+            {
+                Debug.LogWarning(
+                    $"Could not load mask texture:\n{maskTexturePath}"
+                );
+
+                maskTexturePath = null;
+            }
+        }
+
+        return maskTexture;
+    }
+
+    private static void ConfigureMaskMapTexture(
+    string texturePath)
+    {
+        TextureImporter importer =
+            AssetImporter.GetAtPath(texturePath)
+            as TextureImporter;
+
+        if (importer == null)
+            return;
+
+        importer.textureType =
+            TextureImporterType.Default;
+
+        importer.sRGBTexture =
+            false;
+
+        EditorUtility.SetDirty(importer);
+        importer.SaveAndReimport();
+
+        Debug.Log(
+            $"Configured mask map texture: {texturePath}"
+        );
+    }
+
+    private static void AssignMaskTexture(
+            string materialName,
+            string maskTexturePath,
+            Texture2D maskTexture,
+            Material material)
+    {
+        if (maskTexture != null &&
+            material.HasProperty("_MaskMap"))
+        {
+            material.SetTexture(
+                "_MaskMap",
+                maskTexture
+            );
+
+            Debug.Log(
+                $"Assigned Mask Map:\n" +
+                $"{materialName} → {maskTexturePath}"
+            );
+        }
+    }
+
+    private static string FindMaskTexture(
+        string modelsDirectory,
+        string materialName)
+    {
+        string texturesDirectory =
+            $"{modelsDirectory}/Textures";
+
+        if (!Directory.Exists(texturesDirectory))
+        {
+            Debug.Log(
+                $"Did not find mask texture for {materialName}: " +
+                $"directory does not exist."
+            );
+
+            return null;
+        }
+
+        string[] files =
+            Directory.GetFiles(
+                texturesDirectory
+            );
+
+        foreach (string file in files)
+        {
+            string fileName =
+                Path.GetFileName(file);
+
+            bool belongsToMaterial =
+                fileName.StartsWith(
+                    materialName,
+                    System.StringComparison.OrdinalIgnoreCase
+                );
+
+            bool isPackedTexture =
+                fileName.EndsWith(
+                    "PackedTex.png",
+                    System.StringComparison.OrdinalIgnoreCase
+                );
+
+            if (belongsToMaterial && isPackedTexture)
+            {
+                string normalizedPath =
+                    file.Replace("\\", "/");
+
+                Debug.Log(
+                    $"Found mask texture: {normalizedPath}"
+                );
+
+                return normalizedPath;
+            }
+        }
+
+        Debug.Log(
+            $"Did not find mask texture for {materialName} " +
+            $"in models/textures directory"
+        );
+
+        return null;
     }
 }
