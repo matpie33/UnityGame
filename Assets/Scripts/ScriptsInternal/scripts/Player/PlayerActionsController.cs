@@ -107,7 +107,7 @@ public class PlayerActionsController : Observer
             {
                 animationsManager.SetAnimationToPushTheButton();
             }
-            
+
             if (objectToInteractWith.GetType() != typeof(LightSwitch))
             {
                 objectToInteractWith.canBeInteracted = false;

@@ -69,6 +69,14 @@ public class InteractionHint : Observer
 
                 break;
 
+            case EventType.DOOR_UNLOCK_TRIGGER_ENTERED:
+                textField.text = $"Press {ActionKeys.INTERACT} to unlock door. ";
+                textField.enabled = true;
+                break;  
+            case EventType.DOOR_UNLOCK_TRIGGER_EXITED:
+                textField.enabled = false;
+                break;
+
             case EventType.OBJECT_OUT_OF_RANGE:
             case EventType.INTERACTION_DONE:
                 GameObject eveObj = (GameObject)eventDTO.eventData;
