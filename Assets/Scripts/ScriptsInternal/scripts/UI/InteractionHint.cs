@@ -61,6 +61,11 @@ public class InteractionHint : Observer
                     textField.text = $"Press {ActionKeys.INTERACT} to talk. ";
                     textField.enabled = true;
                 }
+                else if (eventObject.GetComponent<LightSwitch>() != null)
+                {
+                    textField.text = $"Press {ActionKeys.INTERACT} to switch light. ";
+                    textField.enabled = true;
+                }
 
                 break;
 

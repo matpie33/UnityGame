@@ -103,10 +103,19 @@ public class PlayerActionsController : Observer
             {
                 objectToInteractWith.Interact(gameObject);
             }
-            eventQueue.SubmitEvent(
+            else if (objectToInteractWith.GetType() == typeof(LightSwitch))
+            {
+                animationsManager.SetAnimationToPushTheButton();
+            }
+            
+            if (objectToInteractWith.GetType() != typeof(LightSwitch))
+            {
+                objectToInteractWith.canBeInteracted = false;
+                eventQueue.SubmitEvent(
                 new EventDTO(EventType.INTERACTION_DONE, objectToInteractWith.gameObject)
             );
-            objectToInteractWith.canBeInteracted = false;
+            }
+                
         }
     }
 }

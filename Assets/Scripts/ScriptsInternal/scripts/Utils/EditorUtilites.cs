@@ -54,27 +54,6 @@ public class EditorUtilites : EditorWindow
         });
     }
 
-    [MenuItem("GameObject/Update box colliders %F3")]
-    static void UpdateBoxColliders()
-    {
-        List<GameObject> collidersGO = FindObjectsByType<BoxCollider>()
-            .Select(collider => collider.gameObject)
-            .ToList();
-
-        collidersGO.ForEach(go =>
-        {
-            if (!go.GetComponent<BoxCollider>().isTrigger)
-            {
-                PhysicsMaterial m = go.GetComponent<BoxCollider>().material;
-                go.GetComponents<BoxCollider>()
-                    .ToList()
-                    .ForEach(collider => DestroyImmediate(collider));
-                BoxCollider boxCollider = go.AddComponent<BoxCollider>();
-                boxCollider.material = m;
-            }
-        });
-    }
-
     [MenuItem("GameObject/Paste all components")]
     static void Paste()
     {

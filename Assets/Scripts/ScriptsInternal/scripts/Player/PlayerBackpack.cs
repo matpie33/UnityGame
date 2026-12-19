@@ -19,7 +19,7 @@ public class PlayerBackpack
     public bool HasObject(GameObject gameObject)
     {
         return pickedObjects
-            .Where(obj => obj.definition.Equals(gameObject.GetComponent<PickableDefinition>()))
+            .Where(obj => obj.definition.Equals(gameObject.GetComponent<Pickable>().definition))
             .Any();
     }
 

@@ -78,7 +78,7 @@ public class AnimationEventHandler : Observer
     {
         LockedDoor door = (LockedDoor)characterController.playerState.objectToInteractWith;
         characterController.playerBackpack.RemoveObject(
-            door.requiredKey.GetComponent<PickableDefinition>()
+            door.requiredKey.GetComponent<Pickable>().definition
         );
         key = Instantiate(door.requiredKey);
         key.transform.parent = keyTargetPosition.transform;
