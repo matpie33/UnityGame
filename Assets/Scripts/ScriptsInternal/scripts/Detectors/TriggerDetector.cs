@@ -3,12 +3,14 @@ using UnityEngine;
 public class TriggerDetector : MonoBehaviour
 {
     public bool isColliding { get; private set; }
+    private int collisionCount = 0;
 
     private void OnTriggerEnter(Collider other)
     {
         if (!other.isTrigger)
         {
             isColliding = true;
+            collisionCount++;
         }
     }
 
@@ -16,7 +18,11 @@ public class TriggerDetector : MonoBehaviour
     {
         if (!other.isTrigger)
         {
-            isColliding = false;
+            collisionCount--;
+            if (collisionCount == 0)
+            {
+                isColliding= false;
+            }
         }
     }
 }
