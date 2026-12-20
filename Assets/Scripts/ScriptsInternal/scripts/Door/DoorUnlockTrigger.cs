@@ -37,6 +37,8 @@ public class DoorUnlockTrigger : MonoBehaviour
         if (ActionKeys.IsKeyPressed(ActionKeys.INTERACT) && isPlayerInside)
         {
             doorToUnlock.GetComponent<OneSidedDoor>().UnlockDoor();
+            eventQueue.SubmitEvent(new EventDTO(EventType.DOOR_UNLOCK_TRIGGER_EXITED, gameObject));
+            Destroy(gameObject);
         }
     }
 
