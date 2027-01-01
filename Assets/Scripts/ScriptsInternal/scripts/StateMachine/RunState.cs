@@ -17,6 +17,10 @@ public class RunState : MovementState
     public override void FrameUpdate()
     {
         base.FrameUpdate();
+        if (characterController.playerState.objectToInteractWith != null)
+        {
+            return;
+        }
         if (
             !characterController.canWalkDownLedgeChecker.isColliding
             && ActionKeys.IsKeyPressed(ActionKeys.WALK_DOWN_LEDGE)

@@ -1,19 +1,26 @@
 using System;
 using UnityEngine;
 
-public class OneSidedDoor : MonoBehaviour
+public class OneSidedDoor : Interactable
 {
 
     private Animator animator;
     [SerializeField]
     private bool unlocksBackward;
+    private DoorUnlockTrigger doorUnlockTrigger;
 
     private void Start()
     {
         animator = GetComponent<Animator>();
+        doorUnlockTrigger = GetComponentInChildren<DoorUnlockTrigger>();
     }
 
-    public void UnlockDoor()
+    public bool CanUnlockDoor()
+    {
+        return doorUnlockTrigger.isPlayerInside;
+    }
+
+    public override void Interact(UnityEngine.Object data)
     {
         if (unlocksBackward)
         {
@@ -23,7 +30,5 @@ public class OneSidedDoor : MonoBehaviour
         {
             animator.Play(AnimationNames.DOOR_OPEN_DEFAULT_ANIMATION);
         }
-        
     }
-
 }

@@ -103,6 +103,16 @@ public class PlayerActionsController : Observer
             {
                 objectToInteractWith.Interact(gameObject);
             }
+            else if (objectToInteractWith.GetType() == typeof(OneSidedDoor))
+            {
+                OneSidedDoor oneSidedDoor = (OneSidedDoor)playerState.objectToInteractWith;
+                if (oneSidedDoor.CanUnlockDoor())
+                {
+                    oneSidedDoor.Interact(gameObject);
+                } else {
+                    return;
+                }
+            }
             else if (objectToInteractWith.GetType() == typeof(LightSwitch))
             {
                 animationsManager.SetAnimationToPushTheButton();

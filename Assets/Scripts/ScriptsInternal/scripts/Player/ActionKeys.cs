@@ -5,7 +5,7 @@ public class ActionKeys : MonoBehaviour
     public const KeyCode SKIP_NPC_AUDIO = KeyCode.Return;
     public const KeyCode MOUSE_ENABLE = KeyCode.F1;
     public const KeyCode JUMP = KeyCode.Space;
-    public const KeyCode INTERACT = KeyCode.U;
+    public const KeyCode INTERACT = KeyCode.E;
     public const KeyCode USE_MEDIPACK = KeyCode.Alpha1;
     public const KeyCode CROUCH = KeyCode.C;
     public const KeyCode LEDGE_RELEASE = KeyCode.LeftControl;

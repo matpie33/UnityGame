@@ -41,6 +41,19 @@ public class InteractionHint : Observer
                     }
                     textField.enabled = true;
                 }
+                else if (eventObject.GetComponent<OneSidedDoor>() != null)
+                {
+                    OneSidedDoor oneSidedDoor = eventObject.GetComponent<OneSidedDoor>();
+                    if (oneSidedDoor.CanUnlockDoor())
+                    {
+                        textField.text = $"Press {ActionKeys.INTERACT} to unlock door. ";
+                    }
+                    else
+                    {
+                        textField.text = "Locked from the other side";
+                    }
+                    textField.enabled = true;
+                }
                 else if (eventObject.GetComponent<WallPushButton>() != null)
                 {
                     textField.text = $"Press {ActionKeys.INTERACT} to push. ";
@@ -69,13 +82,6 @@ public class InteractionHint : Observer
 
                 break;
 
-            case EventType.DOOR_UNLOCK_TRIGGER_ENTERED:
-                textField.text = $"Press {ActionKeys.INTERACT} to unlock door. ";
-                textField.enabled = true;
-                break;  
-            case EventType.DOOR_UNLOCK_TRIGGER_EXITED:
-                textField.enabled = false;
-                break;
 
             case EventType.OBJECT_OUT_OF_RANGE:
             case EventType.INTERACTION_DONE:
